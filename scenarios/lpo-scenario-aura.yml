@@ -43,7 +43,7 @@ steps:
   - name: Cleanup stale resources
     uses: cleanup-manager
     with:
-      deletion_policy: trash_or_delete
+      deletion_mode: trash_or_delete
       scopes:
         - plugins_cache
         - plugins_installed
