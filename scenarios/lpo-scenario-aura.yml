@@ -27,9 +27,7 @@ steps:
       protocol: git_remote
       branch: main
 
-  - name: >-
-      Met à jour les profils installés dans QGIS (%APPDATA%/QGIS3/profiles) 
-      à partir de la copie locale de QDT (.cache/qgis-deployment-toolbelt)
+  - name: Synchronize downloaded profiles with installed ones
     uses: qprofiles-synchronizer
     with:
       sync_mode: overwrite
@@ -39,6 +37,12 @@ steps:
     with:
       force: false
       threads: 5
+
+  - name: Synchronize plugins
+    uses: qplugins-synchronizer
+    with:
+      deletion_policy: trash_or_delete
+      profile_ref: installed
 
   - name: Cleanup stale resources
     uses: cleanup-manager
@@ -89,3 +93,15 @@ steps:
     with:
       profile: naturaliste
       force_profile_selection_policy: 1
+
+  - name: Cleanup staled resources
+    uses: cleanup-manager
+    with:
+      dry_run: false
+      scopes:
+        - plugins_cache
+        - plugins_installed
+        - profiles_deprecated
+        - profiles_incompatible_qgis
+        - shortcuts_orphans_manifest
+        - shortcuts_orphans_mark
